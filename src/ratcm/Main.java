@@ -11,73 +11,61 @@ public class Main {
 	 * Prints the main menu and handles user input for main menu commands.
 	 */
 	public static void mainMenu() {
-		System.out.println("1. Add a recipe");
-		System.out.println("2. Delete a recipe");
-		System.out.println("3. Edit a recipe");
-		System.out.println("4. Add inventory");
-		System.out.println("5. Check inventory");
-		System.out.println("6. Make coffee");
-		System.out.println("0. Exit\n");
+		boolean exit = false;
 
-		// Get user input
-		try {
-			int userInput = Integer.parseInt(inputOutput(
-					"Please press the number that corresponds to what you would like the coffee maker to do."));
+		while (!exit) {
+			System.out.println("1. Add a recipe");
+			System.out.println("2. Delete a recipe");
+			System.out.println("3. Edit a recipe");
+			System.out.println("4. Add inventory");
+			System.out.println("5. Check inventory");
+			System.out.println("6. Make coffee");
+			System.out.println("0. Exit\n");
 
-			if (userInput >= 0 && userInput <= 6) {
-				if (userInput == 1)
+			// Get user input
+			try {
+				int userInput = Integer.parseInt(inputOutput(
+						"Please press the number that corresponds to what you would like the coffee maker to do."));
+
+				switch (userInput) {
+				case 0:
+					exit = true;
+					break;
+				case 1:
 					addRecipe();
-				if (userInput == 2)
+					break;
+				case 2:
 					deleteRecipe();
-				if (userInput == 3)
+					break;
+				case 3:
 					editRecipe();
-				if (userInput == 4)
+					break;
+				case 4:
 					addInventory();
-				if (userInput == 5)
+					break;
+				case 5:
 					checkInventory();
-				if (userInput == 6)
+					break;
+				case 6:
 					makeCoffee();
-				if (userInput == 0)
-					System.exit(0);
-			} else {
+					break;
+				default:
+					System.out.println("Please enter a number from 0 - 6");
+					break;
+				}
+			} catch (NumberFormatException e) {
 				System.out.println("Please enter a number from 0 - 6");
 			}
-		} catch (NumberFormatException e) {
-			System.out.println("Please enter a number from 0 - 6");
 		}
-		mainMenu();
 	}
 
 	/**
 	 * The add recipe user interface that process user input.
 	 */
 	public static void addRecipe() {
-
-		// Read in recipe name
 		String name = inputOutput("\nPlease enter the recipe name: ");
-
-		// Read in recipe price
-		String priceString = inputOutput("\nPlease enter the recipe price: $");
-
-		// Read in amt coffee
-		String coffeeString = inputOutput("\nPlease enter the units of coffee in the recipe: ");
-
-		// Read in amt milk
-		String milkString = inputOutput("\nPlease enter the units of milk in the recipe: ");
-
-		// Read in amt sugar
-		String sugarString = inputOutput("\nPlease enter the units of sugar in the recipe: ");
-
-		// Read in amt chocolate
-		String chocolateString = inputOutput("\nPlease enter the units of chocolate in the recipe: ");
-
-		Recipe r = new Recipe();
+		Recipe r = createRecipeFromInput();
 		r.setName(name);
-		r.setPrice(priceString);
-		r.setAmtCoffee(coffeeString);
-		r.setAmtMilk(milkString);
-		r.setAmtSugar(sugarString);
-		r.setAmtChocolate(chocolateString);
 
 		boolean recipeAdded = coffeeMaker.addRecipe(r);
 
@@ -86,7 +74,6 @@ public class Main {
 		} else {
 			System.out.println(name + " could not be added.\n");
 		}
-		mainMenu();
 	}
 
 	/**
@@ -102,7 +89,8 @@ public class Main {
 		int recipeToDelete = recipeListSelection("Please select the number of the recipe to delete.");
 
 		if (recipeToDelete < 0) {
-			mainMenu();
+			System.out.println("Selected recipe doesn't exist and could not be deleted.\n");
+			return;
 		}
 
 		String recipeDeleted = coffeeMaker.deleteRecipe(recipeToDelete);
@@ -112,7 +100,22 @@ public class Main {
 		} else {
 			System.out.println("Selected recipe doesn't exist and could not be deleted.\n");
 		}
-		mainMenu();
+	}
+
+	private static Recipe createRecipeFromInput() {
+		int price = parseQuantity(inputOutput("\nPlease enter the recipe price: $"));
+		int coffee = parseQuantity(inputOutput("\nPlease enter the units of coffee in the recipe: "));
+		int milk = parseQuantity(inputOutput("\nPlease enter the units of milk in the recipe: "));
+		int sugar = parseQuantity(inputOutput("\nPlease enter the units of sugar in the recipe: "));
+		int chocolate = parseQuantity(inputOutput("\nPlease enter the units of chocolate in the recipe: "));
+
+		Recipe newRecipe = new Recipe();
+		newRecipe.setPrice(price);
+		newRecipe.setAmtCoffee(coffee);
+		newRecipe.setAmtMilk(milk);
+		newRecipe.setAmtSugar(sugar);
+		newRecipe.setAmtChocolate(chocolate);
+		return newRecipe;
 	}
 
 	/**
@@ -128,63 +131,50 @@ public class Main {
 		int recipeToEdit = recipeListSelection("Please select the number of the recipe to edit.");
 
 		if (recipeToEdit < 0) {
-			mainMenu();
+			System.out.println("Selected recipe doesn't exist and could not be edited.\n");
+			return;
 		}
 
-		// Read in recipe price
-		String priceString = inputOutput("\nPlease enter the recipe price: $");
-
-		// Read in amt coffee
-		String coffeeString = inputOutput("\nPlease enter the units of coffee in the recipe: ");
-
-		// Read in amt milk
-		String milkString = inputOutput("\nPlease enter the units of milk in the recipe: ");
-
-		// Read in amt sugar
-		String sugarString = inputOutput("\nPlease enter the units of sugar in the recipe: ");
-
-		// Read in amt chocolate
-		String chocolateString = inputOutput("\nPlease enter the units of chocolate in the recipe: ");
-
-		Recipe newRecipe = new Recipe();
-		newRecipe.setPrice(priceString);
-		newRecipe.setAmtCoffee(coffeeString);
-		newRecipe.setAmtMilk(milkString);
-		newRecipe.setAmtSugar(sugarString);
-		newRecipe.setAmtChocolate(chocolateString);
-
+		Recipe newRecipe = createRecipeFromInput();
 		String recipeEdited = coffeeMaker.editRecipe(recipeToEdit, newRecipe);
 
 		if (recipeEdited != null) {
 			System.out.println(recipeEdited + " successfully edited.\n");
 		} else {
-			System.out.println(recipeEdited + "could not be edited.\n");
+			System.out.println("Selected recipe doesn't exist and could not be edited.\n");
 		}
-		mainMenu();
 	}
+	
+	private static int parseQuantity(String qtyString) {
+        try {
+            int qty = Integer.parseInt(qtyString);
+            return Math.max(qty, 0);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
 
 	/**
 	 * Add inventory user interface that processes input.
 	 */
 	public static void addInventory() {
 		// Read in amt coffee
-		String coffeeString = inputOutput("\nPlease enter the units of coffee to add: ");
+		int coffee = parseQuantity(inputOutput("\nPlease enter the units of coffee to add: "));
 
 		// Read in amt milk
-		String milkString = inputOutput("\nPlease enter the units of milk to add: ");
+		int milk = parseQuantity(inputOutput("\nPlease enter the units of milk to add: "));
 
 		// Read in amt sugar
-		String sugarString = inputOutput("\nPlease enter the units of sugar to add: ");
+		int sugar = parseQuantity(inputOutput("\nPlease enter the units of sugar to add: "));
 
 		// Read in amt chocolate
-		String chocolateString = inputOutput("\nPlease enter the units of chocolate to add: ");
+		int chocolate = parseQuantity(inputOutput("\nPlease enter the units of chocolate to add: "));
 
-		if (coffeeMaker.addInventory(coffeeString, milkString, sugarString, chocolateString)) {
+		if (coffeeMaker.addInventory(coffee, milk, sugar, chocolate)) {
 			System.out.println("Inventory successfully added");
 		} else {
 			System.out.println("Inventory was not added");
 		}
-		mainMenu();
 	}
 
 	/**
@@ -192,7 +182,6 @@ public class Main {
 	 */
 	public static void checkInventory() {
 		System.out.println(coffeeMaker.checkInventory());
-		mainMenu();
 	}
 
 	/**
@@ -208,13 +197,21 @@ public class Main {
 
 		int recipeToPurchase = recipeListSelection("Please select the number of the recipe to purchase.");
 
-		String amountPaid = inputOutput("Please enter the amount you wish to pay");
-		int amtPaid = 0;
+		if (recipeToPurchase < 0) {
+			System.out.println("Selected recipe doesn't exist.\n");
+			return;
+		}
+
+		String amountPaidString = inputOutput("Please enter the amount you wish to pay");
+		int amtPaid;
+
 		try {
-			amtPaid = Integer.parseInt(amountPaid);
+			amtPaid = Integer.parseInt(amountPaidString);
 		} catch (NumberFormatException e) {
 			System.out.println("Please enter a positive integer");
+			return;
 		}
+
 		if (amtPaid != 0) {
 			int change = coffeeMaker.makeCoffee(recipeToPurchase, amtPaid);
 
@@ -225,7 +222,6 @@ public class Main {
 			}
 			System.out.println("Your change is: " + change + "\n");
 		}
-		mainMenu();
 	}
 
 	/**

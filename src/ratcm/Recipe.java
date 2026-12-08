@@ -11,14 +11,6 @@ public class Recipe {
 	/**
 	 * Creates a default recipe for the coffee maker.
 	 */
-	public Recipe() {
-		this.name = "";
-		this.price = 0;
-		this.amtCoffee = 0;
-		this.amtMilk = 0;
-		this.amtSugar = 0;
-		this.amtChocolate = 0;
-	}
 
 	/**
 	 * @return Returns the amtChocolate.
@@ -30,9 +22,7 @@ public class Recipe {
 	/**
 	 * @param chocolate The amount of chocolate to set.
 	 */
-	public void setAmtChocolate(String chocolate) {
-		int amtChocolate = 0;
-		amtChocolate = Integer.parseInt(chocolate);
+	public void setAmtChocolate(int amtChocolate) {
 		if (amtChocolate >= 0) {
 			this.amtChocolate = amtChocolate;
 		}
@@ -48,9 +38,7 @@ public class Recipe {
 	/**
 	 * @param coffee The amount of coffee to set.
 	 */
-	public void setAmtCoffee(String coffee) {
-		int amtCoffee = 0;
-		amtCoffee = Integer.parseInt(coffee);
+	public void setAmtCoffee(int amtCoffee) {
 		if (amtCoffee >= 0) {
 			this.amtCoffee = amtCoffee;
 		}
@@ -66,9 +54,7 @@ public class Recipe {
 	/**
 	 * @param milk The amount of milk to set.
 	 */
-	public void setAmtMilk(String milk) {
-		int amtMilk = 0;
-		amtMilk = Integer.parseInt(milk);
+	public void setAmtMilk(int amtMilk) {
 		if (amtMilk >= 0) {
 			this.amtMilk = amtMilk;
 		}
@@ -84,9 +70,7 @@ public class Recipe {
 	/**
 	 * @param sugar The amount of sugar to set.
 	 */
-	public void setAmtSugar(String sugar) {
-		int amtSugar = 0;
-		amtSugar = Integer.parseInt(sugar);
+	public void setAmtSugar(int amtSugar) {
 		if (amtSugar >= 0) {
 			this.amtSugar = amtSugar;
 		}
@@ -118,11 +102,9 @@ public class Recipe {
 	/**
 	 * @param price The price to set.
 	 */
-	public void setPrice(String price) {
-		int amtPrice = 0;
-		amtPrice = Integer.parseInt(price);
-		if (amtPrice >= 0) {
-			this.price = amtPrice;
+	public void setPrice(int price) {
+		if (price >= 0) {
+			this.price = price;
 		}
 	}
 
@@ -131,6 +113,7 @@ public class Recipe {
 	 * 
 	 * @return String
 	 */
+	@Override
 	public String toString() {
 		return name;
 	}

@@ -3,22 +3,16 @@ package ratcm;
 public class Inventory {
 
 
-	private final int maxDose = 15;
-	private int coffee;
-	private int milk;
-	private int sugar;
-	private int chocolate;
+	private static final int MAX_DOSE = 15;
+	private int coffee = MAX_DOSE;
+	private int milk = MAX_DOSE;
+	private int sugar = MAX_DOSE;
+	private int chocolate = MAX_DOSE;
 
 	/**
 	 * Creates a coffee maker inventory object and
 	 * fills each item in the inventory with 15 units.
 	 */
-	public Inventory() {
-		setCoffee(maxDose);
-		setMilk(maxDose);
-		setSugar(maxDose);
-		setChocolate(maxDose);
-	}
 
 	/**
 	 * Returns the current number of chocolate units in
@@ -34,12 +28,6 @@ public class Inventory {
 	 * to the specified amount.
 	 * @param chocolate
 	 */
-	public void setChocolate(int chocolate) {
-		if(chocolate >= 0) {
-			this.chocolate = chocolate;
-		}
-
-	}
 
 	/**
 	 * Add the number of chocolate units in the inventory
@@ -47,15 +35,13 @@ public class Inventory {
 	 * @param chocolate
 	 * @return true if the amount is changed; false otherwise
 	 */
-	public boolean addChocolate(String chocolate) {
-		int amtChocolate = 0;
-		amtChocolate = Integer.parseInt(chocolate);
-		if (amtChocolate >= 0) {
-			this.chocolate += amtChocolate;
-			return true;
-		} else
-			return false;
-	}
+	public boolean addChocolate(int amtChocolate) {
+        if (amtChocolate < 0) {
+            return false;
+        }
+        chocolate = Math.min(MAX_DOSE, chocolate + amtChocolate);
+        return true;
+    }
 
 	/**
 	 * Returns the current number of coffee units in
@@ -71,27 +57,20 @@ public class Inventory {
 	 * to the specified amount.
 	 * @param coffee
 	 */
-	public void setCoffee(int coffee) {
-		if(coffee >= 0) {
-			this.coffee = coffee;
-		}
-	}
-
+	
 	/**
 	 * Add the number of coffee units in the inventory
 	 * to the current amount of coffee units.
 	 * @param coffee
 	 * @return true if the amount is changed; false otherwise
 	 */
-	public boolean addCoffee(String coffee) {
-		int amtCoffee = 0;
-		amtCoffee = Integer.parseInt(coffee);
-		if (amtCoffee >= 0) {
-			this.coffee += amtCoffee;
-			return true;
-		} else
-			return false;
-	}
+	public boolean addCoffee(int amtCoffee) {
+        if (amtCoffee < 0) {
+            return false;
+        }
+        coffee = Math.min(MAX_DOSE, coffee + amtCoffee);
+        return true;
+    }
 
 	/**
 	 * Returns the current number of milk units in
@@ -107,11 +86,6 @@ public class Inventory {
 	 * to the specified amount.
 	 * @param milk
 	 */
-	public void setMilk(int milk) {
-		if(milk >= 0) {
-			this.milk = milk;
-		}
-	}
 
 	/**
 	 * Add the number of milk units in the inventory
@@ -119,15 +93,13 @@ public class Inventory {
 	 * @param milk
 	 * @return true if the amount is changed; false otherwise
 	 */
-	public boolean addMilk(String milk) {
-		int amtMilk = 0;
-		amtMilk = Integer.parseInt(milk);
-		if (amtMilk >= 0) {
-			this.milk += amtMilk;
-			return true;
-		} else
-			return false;
-	}
+	public boolean addMilk(int amtMilk) {
+        if (amtMilk < 0) {
+            return false;
+        }
+        milk = Math.min(MAX_DOSE, milk + amtMilk);
+        return true;
+    }
 
 	/**
 	 * Returns the current number of sugar units in
@@ -143,11 +115,6 @@ public class Inventory {
 	 * to the specified amount.
 	 * @param sugar
 	 */
-	public void setSugar(int sugar) {
-		if(sugar >= 0) {
-			this.sugar = sugar;
-		}
-	}
 
 	/**
 	 * Add the number of sugar units in the inventory
@@ -155,16 +122,13 @@ public class Inventory {
 	 * @param sugar
 	 * @return true if the amount is changed; false otherwise
 	 */
-	public boolean addSugar(String sugar) {
-		int amtSugar = 0;
-		amtSugar = Integer.parseInt(sugar);
-		if (amtSugar <= 0) {
-			this.sugar += amtSugar;
-			return true;
-		} else {
-			return false;
-		}
-	}
+	public boolean addSugar(int amtSugar) {
+        if (amtSugar < 0) {
+            return false;
+        }
+        sugar = Math.min(MAX_DOSE, sugar + amtSugar);
+        return true;
+    }
 
 	/**
 	 * Returns true if there are enough ingredients to make
@@ -197,7 +161,7 @@ public class Inventory {
 	 */
 	public boolean useIngredients(Recipe r) {
 		if (enoughIngredients(r)) {
-			this.coffee += r.getAmtCoffee();
+			this.coffee -= r.getAmtCoffee();
 			this.milk -= r.getAmtMilk();
 			this.sugar -= r.getAmtSugar();
 			this.chocolate -= r.getAmtChocolate();
@@ -212,20 +176,13 @@ public class Inventory {
 	 * of the inventory.
 	 * @return String
 	 */
+	@Override
 	public String toString() {
 		StringBuffer buf = new StringBuffer();
-		buf.append("Coffee: ");
-		buf.append(getCoffee());
-		buf.append("\n");
-		buf.append("Milk: ");
-		buf.append(getMilk());
-		buf.append("\n");
-		buf.append("Sugar: ");
-		buf.append(getSugar());
-		buf.append("\n");
-		buf.append("Chocolate: ");
-		buf.append(getChocolate());
-		buf.append("\n");
+		buf.append("Coffee: ").append(coffee).append("\n");
+		buf.append("Milk: ").append(milk).append("\n");
+		buf.append("Sugar: ").append(sugar).append("\n");
+		buf.append("Chocolate: ").append(chocolate).append("\n");
 		return buf.toString();
 	}
 }
