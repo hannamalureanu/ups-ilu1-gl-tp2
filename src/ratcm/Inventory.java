@@ -10,26 +10,6 @@ public class Inventory {
 	private int chocolate = MAX_DOSE;
 
 	/**
-	 * Creates a coffee maker inventory object and
-	 * fills each item in the inventory with 15 units.
-	 */
-
-	/**
-	 * Returns the current number of chocolate units in
-	 * the inventory.
-	 * @return int
-	 */
-	public int getChocolate() {
-		return chocolate;
-	}
-
-	/**
-	 * Sets the number of chocolate units in the inventory
-	 * to the specified amount.
-	 * @param chocolate
-	 */
-
-	/**
 	 * Add the number of chocolate units in the inventory
 	 * to the current amount of chocolate units.
 	 * @param chocolate
@@ -42,21 +22,6 @@ public class Inventory {
         chocolate = Math.min(MAX_DOSE, chocolate + amtChocolate);
         return true;
     }
-
-	/**
-	 * Returns the current number of coffee units in
-	 * the inventory.
-	 * @return int
-	 */
-	public int getCoffee() {
-		return coffee;
-	}
-
-	/**
-	 * Sets the number of coffee units in the inventory
-	 * to the specified amount.
-	 * @param coffee
-	 */
 	
 	/**
 	 * Add the number of coffee units in the inventory
@@ -73,21 +38,6 @@ public class Inventory {
     }
 
 	/**
-	 * Returns the current number of milk units in
-	 * the inventory.
-	 * @return int
-	 */
-	public int getMilk() {
-		return milk;
-	}
-
-	/**
-	 * Sets the number of milk units in the inventory
-	 * to the specified amount.
-	 * @param milk
-	 */
-
-	/**
 	 * Add the number of milk units in the inventory
 	 * to the current amount of milk units.
 	 * @param milk
@@ -100,21 +50,6 @@ public class Inventory {
         milk = Math.min(MAX_DOSE, milk + amtMilk);
         return true;
     }
-
-	/**
-	 * Returns the current number of sugar units in
-	 * the inventory.
-	 * @return int
-	 */
-	public int getSugar() {
-		return sugar;
-	}
-
-	/**
-	 * Sets the number of sugar units in the inventory
-	 * to the specified amount.
-	 * @param sugar
-	 */
 
 	/**
 	 * Add the number of sugar units in the inventory

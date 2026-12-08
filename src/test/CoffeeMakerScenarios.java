@@ -127,13 +127,13 @@ public class CoffeeMakerScenarios {
 		CoffeeMakerScenarios testScenario = new CoffeeMakerScenarios();
 
 		// Run once at a time (in order to isolate pb)
-		//testScenario.testMakeCoffee();
-		//testScenario.testMakeCoffeeWithoutEnoughMoney();
-		//testScenario.testMakeMochaWithNoSufficientChocolate();
-		//testScenario.testMakingManyCoffeesEmptiesStock();
+		testScenario.testMakeCoffee();
+		testScenario.testMakeCoffeeWithoutEnoughMoney();
+		testScenario.testMakeMochaWithNoSufficientChocolate();
+		testScenario.testMakingManyCoffeesEmptiesStock();
 
-		//testScenario.testChekInventoryBeforeUse();
-		//testScenario.testRefillInventoryAfterManyCoffees();
+		testScenario.testChekInventoryBeforeUse();
+		testScenario.testRefillInventoryAfterManyCoffees();
 		testScenario.testChekInventoryAfterThreeCoffees();
 	}
 
